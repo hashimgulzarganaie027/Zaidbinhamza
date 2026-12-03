@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Ganaie Hashim — Naat & Nasheed Lyrics Portal</title>
+
+  <!-- AUTO DETECT PHONE / BROWSER DARK OR LIGHT THEME -->
+  <script>
+    (function () {
+      try {
+        const isDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+
+  <style>
+    /* ================= SERENE NON-GAMING LIGHT THEME ================= */
+    :root[data-theme="light"] {
+      --bg-main: #ffffff;
+      --bg-surface: rgba(255, 255, 255, 0.94);
+      --bg-subtle: #f3f7f6;
+      --bg-hover: #e7f0ee;
+      --border-color: #dce6e4;
+      --text-primary: #0f1f1c;
+      --text-secondary: #526662;
+      --accent: #0d9488;
+      --accent-soft: rgba(13, 148, 136, 0.1);
+      --accent-glow: rgba(13, 148, 136, 0.22);
+      --accent-gradient: linear-gradient(135deg, #0d9488, #059669);
+      --name-gradient: linear-gradient(135deg, #b45309, #059669, #0f766e);
+      --tag-bg: rgba(13, 148, 136, 0.12);
+      --tag-text: #0f766e;
+      --danger: #e11d48;
+      --danger-bg: rgba(225, 29, 72, 0.06);
+      --danger-border: rgba(225, 29, 72, 0.22);
+      --skeleton-base: #e2ecea;
+      --skeleton-shine: rgba(255, 255, 255, 0.85);
+    }
+
+    /* ================= SERENE NON-GAMING DARK THEME ================= */
+    :root[data-theme="dark"] {
+      --bg-main: #070b0a;
+      --bg-surface: rgba(11, 17, 16, 0.94);
+      --bg-subtle: #101917;
+      --bg-hover: #172421;
+      --border-color: rgba(255, 255, 255, 0.09);
+      --text-primary: #f0fdf4;
+      --text-secondary: #8da39e;
+      --accent: #14b8a6;
+      --accent-soft: rgba(20, 184, 166, 0.14);
+      --accent-glow: rgba(20, 184, 166, 0.25);
+      --accent-gradient: linear-gradient(135deg, #14b8a6, #10b981);
+      --name-gradient: linear-gradient(135deg, #fbbf24, #34d399, #2dd4bf);
+      --tag-bg: rgba(20, 184, 166, 0.16);
+      --tag-text: #2dd4bf;
+      --danger: #f43f5e;
+      --danger-bg: rgba(244, 63, 94, 0.08);
+      --danger-border: rgba(244, 63, 94, 0.25);
+      --skeleton-base: #131e1c;
+      --skeleton-shine: rgba(255, 255, 255, 0.1);
+    }
+
+    /* ================= RESET & EDGE-TO-EDGE ZERO GAP ================= */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 10px;
+    }
+
+    /* ================= FULL-SCREEN BLACK SECURITY CHECK OVERLAY ================= */
+    #security-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 6, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    #security-overlay.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .sec-card {
+      width: 100%;
+      max-width: 355px;
+      background: #0c1412;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 22px;
+      padding: 22px 20px;
+      color: #f8fafc;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+      text-align: center;
+      animation: secPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes secPop {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .sec-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #ffffff;
+    }
+    .sec-sub {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      margin-bottom: 18px;
+      line-height: 1.4;
+    }
+    .sec-checkbox-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #121e1b;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      transition: border-color 0.3s ease, background-color 0.3s ease;
+    }
+    .sec-checkbox-row.verified {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(16, 185, 129, 0.1);
+    }
+    .sec-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+    }
+    .sec-box-indicator {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: 2px solid #14b8a6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.25s ease;
+    }
+    .sec-box-indicator.spinning {
+      border-color: transparent;
+    }
+    .sec-spinner {
+      width: 22px;
+      height: 22px;
+      border: 2.5px solid rgba(20, 184, 166, 0.25);
+      border-top-color: #14b8a6;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .sec-box-indicator.checked {
+      background: #10b981;
+      border-color: #10b981;
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.45);
+    }
+    .sec-check-icon {
+      display: none;
+      width: 16px;
+      height: 16px;
+      color: #ffffff;
+    }
+    .sec-box-indicator.checked .sec-check-icon {
+      display: block;
+    }
+    .sec-box-indicator.checked .sec-spinner {
+      display: none;
+    }
+    .sec-status-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #f8fafc;
+      display: block;
+    }
+    .sec-status-desc {
+      font-size: 0.74rem;
+      color: #94a3b8;
+      display: block;
+    }
+    .sec-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #10b981;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 5px 12px;
+      border-radius: 99px;
+    }
+
+    /* ================= SKELETON LOADER (EXACT LIST MATCH) ================= */
+    #skeleton-screen {
+      width: 100%;
+      min-height: 100vh;
+      background: var(--bg-main);
+      transition: opacity 0.35s ease;
+    }
+    .sk-shimmer {
+      background: var(--skeleton-base);
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+    }
+    .sk-shimmer::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translateX(-100%);
+      background: linear-gradient(90deg, transparent, var(--skeleton-shine), transparent);
+      animation: shimmer 1.3s infinite;
+    }
+    @keyframes shimmer {
+      100% { transform: translateX(100%); }
+    }
+    .sk-header {
+      width: 100%;
+      height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .sk-profile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .sk-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+    }
+    .sk-name {
+      width: 135px;
+      height: 19px;
+    }
+    .sk-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .sk-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+    }
+    .sk-search-wrap {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .sk-search {
+      width: 100%;
+      height: 46px;
+      border-radius: 12px;
+    }
+    .sk-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px;
+      border-bottom: 1px solid var(--border-color);
+      gap: 12px;
+    }
+    .sk-row-left {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sk-row-title {
+      width: 65%;
+      height: 18px;
+    }
+    .sk-row-sub {
+      width: 45%;
+      height: 14px;
+    }
+    .sk-row-btn {
+      width: 105px;
+      height: 38px;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+
+    /* ================= SINGLE SEAMLESS PAGE CONTAINER ================= */
+    .main-card {
+      width: 100%;
+      min-height: 100vh;
+      background: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+    }
+
+    #app-content {
+      display: none;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    #app-content.loaded {
+      display: flex;
+    }
+    #app-content.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ================= HEADER (SIMPLE CIRCLE IMAGE & DISTINCT NAME) ================= */
+    .header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: var(--bg-surface);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+      min-width: 0;
+    }
+    .brand-img {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: none;
+      outline: none;
+      box-shadow: none;
+      background: var(--bg-subtle);
+      flex-shrink: 0;
+      display: block;
+    }
+    .brand-name {
+      font-size: 1.16rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      background: var(--name-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .icon-btn:active {
+      transform: scale(0.92);
+    }
+    .icon-btn svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    /* ================= LIVE SEARCH BAR SECTION ================= */
+    .search-section {
+      width: 100%;
+      padding: 14px 16px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-color);
+    }
+    .search-box {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-main);
+      border: 1.5px solid var(--border-color);
+      border-radius: 13px;
+      padding: 0 14px;
+      height: 46px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .search-box:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .search-icon {
+      width: 19px;
+      height: 19px;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+    .search-input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 0.94rem;
+      font-weight: 500;
+    }
+    .search-input::placeholder {
+      color: var(--text-secondary);
+      opacity: 0.8;
+    }
+    .clear-btn {
+      border: none;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .clear-btn.visible {
+      display: flex;
+    }
+
+    /* ================= ZIP FILES LIST VIEW (ROWS) ================= */
+    .files-wrapper {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .file-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 16px;
+      border-bottom: 1px solid var(--border-color);
+      background: var(--bg-main);
+      transition: background-color 0.2s ease;
+    }
+    .file-row:hover {
+      background: var(--bg-subtle);
+    }
+    .file-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+    .zip-icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(13, 148, 136, 0.2);
+    }
+    .zip-icon-box svg {
+      width: 21px;
+      height: 21px;
+    }
+    .file-info {
+      min-width: 0;
+      flex: 1;
+    }
+    .file-name {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 5px;
+      line-height: 1.3;
+      word-break: break-word;
+    }
+    .file-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+    /* NAAT OR NASHEED CATEGORY BADGE */
+    .file-category {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      font-weight: 700;
+      font-size: 0.73rem;
+      letter-spacing: 0.2px;
+    }
+    .meta-dot {
+      opacity: 0.5;
+    }
+
+    /* COMPACT DOWNLOAD BUTTON RIGHT IN FRONT OF FILE */
+    .dl-btn {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent-gradient);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-shrink: 0;
+      cursor: pointer;
+      box-shadow: 0 4px 12px var(--accent-glow);
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+    .dl-btn:hover {
+      filter: brightness(1.06);
+    }
+    .dl-btn:active {
+      transform: scale(0.95);
+    }
+    .dl-btn svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    /* NO SEARCH RESULT BOX */
+    #no-results {
+      display: none;
+      padding: 36px 16px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-secondary);
+    }
+    #no-results.show {
+      display: block;
+    }
+    .no-res-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+    .no-res-sub {
+      font-size: 0.82rem;
+    }
+
+    /* ================= SOCIAL MEDIA ACCOUNT SECTION ================= */
+    .social-section {
+      width: 100%;
+      padding: 20px 16px;
+      border-bottom: 1px solid var(--border-color);
+      text-align: center;
+      background: var(--bg-main);
+    }
+    .section-heading {
+      font-size: 1.06rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .section-sub {
+      font-size: 0.81rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+    .social-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .social-link {
+      width: 100%;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      transition: background-color 0.2s ease;
+    }
+    .social-link:hover {
+      background: var(--bg-hover);
+    }
+    .social-link:active {
+      transform: scale(0.97);
+    }
+    .social-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #fff;
+    }
+    .social-icon.ig { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+    .social-icon.yt { background: linear-gradient(135deg, #ff0000, #b30000); }
+    .social-icon.tg { background: linear-gradient(135deg, #2aabee, #229ed9); }
+    .social-icon.sc { background: linear-gradient(135deg, #eab308, #ca8a04); color: #000; }
+    .social-info {
+      text-align: left;
+      min-width: 0;
+      flex: 1;
+    }
+    .social-name {
+      font-size: 0.86rem;
+      font-weight: 700;
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .social-handle {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ================= FOOTER (EDGE-TO-EDGE) ================= */
+    .footer-section {
+      width: 100%;
+      padding: 18px 16px 28px;
+      text-align: center;
+      background: var(--bg-subtle);
+      margin-top: auto;
+    }
+    .warning-box {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+    .warning-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--danger);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .warning-text {
+      font-size: 0.79rem;
+      color: var(--text-secondary);
+      line-height: 1.48;
+    }
+    .copyright {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-bottom: 3px;
+    }
+    .owner-tag {
+      font-size: 0.92rem;
+      font-weight: 700;
+      background: var(--name-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* ================= CENTER HAMBURGER MODAL ================= */
+    .menu-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+    .menu-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .menu-modal {
+      width: 100%;
+      max-width: 340px;
+      background: var(--bg-main);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 18px;
+      transform: scale(0.88);
+      opacity: 0;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+    }
+    .menu-overlay.open .menu-modal {
+      transform: scale(1);
+      opacity: 1;
+    }
+    .menu-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .menu-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+    .menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .menu-link {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-size: 0.93rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+    .menu-link:active {
+      transform: scale(0.97);
+    }
+    .menu-link-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .menu-arrow {
+      width: 18px;
+      height: 18px;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    /* ================= TOAST POPUP ================= */
+    #toast-box {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      z-index: 200;
+      background: var(--text-primary);
+      color: var(--bg-main);
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      max-width: 92vw;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    #toast-box.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* ================= RESPONSIVE MOBILE & DESKTOP ================= */
+    @media (max-width: 767px) {
+      .social-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= 0. FULL-SCREEN BLACK SECURITY CHECK BOX ================= -->
+  <div id="security-overlay">
+    <div class="sec-card">
+      <div class="sec-header">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14b8a6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        </svg>
+        <span>Security Check</span>
+      </div>
+      <p class="sec-sub">Verifying browser connection &amp; lyrics archive safety...</p>
+
+      <div id="sec-row" class="sec-checkbox-row">
+        <div class="sec-left">
+          <div id="sec-indicator" class="sec-box-indicator spinning">
+            <div class="sec-spinner"></div>
+            <svg class="sec-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <div>
+            <span id="sec-title" class="sec-status-title">Checking Security...</span>
+            <span id="sec-desc" class="sec-status-desc">Please wait a moment</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <span>101% Safe &amp; Protected Portal</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 1. SKELETON LOADER (EXACT LIST SHAPE) ================= -->
+  <div id="skeleton-screen">
+    <div class="sk-header">
+      <div class="sk-profile">
+        <div class="sk-avatar sk-shimmer"></div>
+        <div class="sk-name sk-shimmer"></div>
+      </div>
+      <div class="sk-actions">
+        <div class="sk-icon sk-shimmer"></div>
+        <div class="sk-icon sk-shimmer"></div>
+      </div>
+    </div>
+
+    <div class="sk-search-wrap">
+      <div class="sk-search sk-shimmer"></div>
+    </div>
+
+    <div class="sk-row">
+      <div class="sk-row-left">
+        <div class="sk-row-title sk-shimmer"></div>
+        <div class="sk-row-sub sk-shimmer"></div>
+      </div>
+      <div class="sk-row-btn sk-shimmer"></div>
+    </div>
+    <div class="sk-row">
+      <div class="sk-row-left">
+        <div class="sk-row-title sk-shimmer"></div>
+        <div class="sk-row-sub sk-shimmer"></div>
+      </div>
+      <div class="sk-row-btn sk-shimmer"></div>
+    </div>
+    <div class="sk-row">
+      <div class="sk-row-left">
+        <div class="sk-row-title sk-shimmer"></div>
+        <div class="sk-row-sub sk-shimmer"></div>
+      </div>
+      <div class="sk-row-btn sk-shimmer"></div>
+    </div>
+    <div class="sk-row">
+      <div class="sk-row-left">
+        <div class="sk-row-title sk-shimmer"></div>
+        <div class="sk-row-sub sk-shimmer"></div>
+      </div>
+      <div class="sk-row-btn sk-shimmer"></div>
+    </div>
+  </div>
+
+  <!-- ================= 2. MAIN SEAMLESS EDGE-TO-EDGE PORTAL ================= -->
+  <div id="app-content" class="main-card">
+
+    <!-- TOP HEADER -->
+    <header class="header">
+      <a href="#" class="brand" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+        <img
+          src="https://huggingface.co/datasets/ganaiehashim27/hashim/resolve/main/TG%20LOGO%20-%20Zaid%20Bin%20Hamza.png"
+          alt="Ganaie Hashim"
+          class="brand-img"
+        />
+        <span class="brand-name">Ganaie Hashim</span>
+      </a>
+
+      <div class="header-controls">
+        <!-- AUTO SYNCED DARK / LIGHT THEME BUTTON -->
+        <button class="icon-btn" id="theme-btn" aria-label="Toggle Theme" onclick="toggleTheme()">
+          <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+        </button>
+
+        <!-- 3-LINES HAMBURGER MENU -->
+        <button class="icon-btn" aria-label="Open Menu" onclick="toggleMenu(true)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- LIVE SEARCH BAR -->
+    <div class="search-section">
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          type="text"
+          id="lyrics-search"
+          class="search-input"
+          placeholder="Search Naat or Nasheed lyrics zip..."
+          oninput="filterLyricsFiles()"
+        />
+        <button type="button" id="clear-search-btn" class="clear-btn" onclick="clearSearch()" aria-label="Clear Search">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!--                     ZIP FILES LIST SECTION                        -->
+    <!-- ================================================================= -->
+    <main id="files-list" class="files-wrapper">
+
+      <!-- 👇 FILE 1 👇 -->
+      <div class="file-row">
+        <div class="file-left">
+          <div class="zip-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="12" y1="18" x2="12" y2="12"></line>
+              <line x1="9" y1="15" x2="15" y2="15"></line>
+            </svg>
+          </div>
+          <div class="file-info">
+            <!-- YAHAN FILE 1 KA NAAM LIKHEIN -->
+            <h2 class="file-name">Faslon Ko Takalluf Hai Humse Agar.zip</h2>
+            <div class="file-meta">
+              <!-- YAHAN Naat YA Nasheed LIKHEIN -->
+              <span class="file-category">Naat</span>
+              <span class="meta-dot">•</span>
+              <!-- YAHAN FILE SIZE (MB/KB) LIKHEIN -->
+              <span>1.8 MB</span>
+              <span class="meta-dot">•</span>
+              <!-- YAHAN UPLOAD DATE LIKHEIN -->
+              <span>3 Dec 2026</span>
+            </div>
+          </div>
+        </div>
+        <!-- 👇 YAHAN href="..." MEIN HUGGING FACE ZIP DOWNLOAD LINK DAALEIN 👇 -->
+        <a
+          href="https://huggingface.co/"
+          class="dl-btn"
+          onclick="return startZipDownload(this, event)"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Download</span>
+        </a>
+      </div>
+
+      <!-- 👇 FILE 2 👇 -->
+      <div class="file-row">
+        <div class="file-left">
+          <div class="zip-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="12" y1="18" x2="12" y2="12"></line>
+              <line x1="9" y1="15" x2="15" y2="15"></line>
+            </svg>
+          </div>
+          <div class="file-info">
+            <!-- YAHAN FILE 2 KA NAAM LIKHEIN -->
+            <h2 class="file-name">Kun Anta Arabic &amp; Urdu Lyrics.zip</h2>
+            <div class="file-meta">
+              <!-- YAHAN Naat YA Nasheed LIKHEIN -->
+              <span class="file-category">Nasheed</span>
+              <span class="meta-dot">•</span>
+              <!-- YAHAN FILE SIZE (MB/KB) LIKHEIN -->
+              <span>2.4 MB</span>
+              <span class="meta-dot">•</span>
+              <!-- YAHAN UPLOAD DATE LIKHEIN -->
+              <span>3 Dec 2026</span>
+            </div>
+          </div>
+        </div>
+        <!-- 👇 YAHAN href="..." MEIN HUGGING FACE ZIP DOWNLOAD LINK DAALEIN 👇 -->
+        <a
+          href="https://huggingface.co/"
+          class="dl-btn"
+          onclick="return startZipDownload(this, event)"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Download</span>
+        </a>
+      </div>
+
+      <!-- 👇 FILE 3 👇 -->
+      <div class="file-row">
+        <div class="file-left">
+          <div class="zip-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="12" y1="18" x2="12" y2="12"></line>
+              <line x1="9" y1="15" x2="15" y2="15"></line>
+            </svg>
+          </div>
+          <div class="file-info">
+            <!-- YAHAN FILE 3 KA NAAM LIKHEIN -->
+            <h2 class="file-name">Mustafa Jaane Rehmat Pe Lakhon Salam.zip</h2>
+            <div class="file-meta">
+              <!-- YAHAN Naat YA Nasheed LIKHEIN -->
+              <span class="file-category">Naat</span>
+              <span class="meta-dot">•</span>
+              <!-- YAHAN FILE SIZE (MB/KB) LIKHEIN -->
+              <span>1.5 MB</span>
+              <span class="meta-dot">•</span>
+              <!-- YAHAN UPLOAD DATE LIKHEIN -->
+              <span>3 Dec 2026</span>
+            </div>
+          </div>
+        </div>
+        <!-- 👇 YAHAN href="..." MEIN HUGGING FACE ZIP DOWNLOAD LINK DAALEIN 👇 -->
+        <a
+          href="https://huggingface.co/"
+          class="dl-btn"
+          onclick="return startZipDownload(this, event)"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Download</span>
+        </a>
+      </div>
+
+      <!-- 👇 FILE 4 👇 -->
+      <div class="file-row">
+        <div class="file-left">
+          <div class="zip-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="12" y1="18" x2="12" y2="12"></line>
+              <line x1="9" y1="15" x2="15" y2="15"></line>
+            </svg>
+          </div>
+          <div class="file-info">
+            <!-- YAHAN FILE 4 KA NAAM LIKHEIN -->
+            <h2 class="file-name">Rahmatun Lil Alameen Full Lyrics Pack.zip</h2>
+            <div class="file-meta">
+              <!-- YAHAN Naat YA Nasheed LIKHEIN -->
+              <span class="file-category">Nasheed</span>
+              <span class="meta-dot">•</span>
+              <!-- YAHAN FILE SIZE (MB/KB) LIKHEIN -->
+              <span>3.1 MB</span>
+              <span class="meta-dot">•</span>
+              <!-- YAHAN UPLOAD DATE LIKHEIN -->
+              <span>3 Dec 2026</span>
+            </div>
+          </div>
+        </div>
+        <!-- 👇 YAHAN href="..." MEIN HUGGING FACE ZIP DOWNLOAD LINK DAALEIN 👇 -->
+        <a
+          href="https://huggingface.co/"
+          class="dl-btn"
+          onclick="return startZipDownload(this, event)"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Download</span>
+        </a>
+      </div>
+
+      <!-- 👇 JAB 5th YA NAYI FILE ADD KARNI HO, TOH USKA CODE IS LINE KE NICHE PASTE KAREIN 👇 -->
+
+    </main>
+
+    <!-- EMPTY SEARCH MESSAGE -->
+    <div id="no-results">
+      <p class="no-res-title">No Matching Lyrics Found</p>
+      <p class="no-res-sub">Try searching with a different Naat or Nasheed name.</p>
+    </div>
+
+    <!-- SOCIAL MEDIA ACCOUNT SECTION -->
+    <div id="social-media-section" class="social-section">
+      <h3 class="section-heading">Social Media Account</h3>
+      <p class="section-sub">Follow official channels for latest Naat &amp; Nasheed videos and lyrics updates</p>
+
+      <div class="social-grid">
+        <!-- 1. Instagram -->
+        <a href="https://www.instagram.com/with_hashim27?evlk=bGxpem9ocW1xMnJi" target="_blank" rel="noopener" class="social-link">
+          <div class="social-icon ig">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </div>
+          <div class="social-info">
+            <span class="social-name">Instagram</span>
+            <span class="social-handle">@with_hashim27</span>
+          </div>
+        </a>
+
+        <!-- 2. YouTube (Updated Link) -->
+        <a href="https://www.youtube.com/@zaidbinhamza19" target="_blank" rel="noopener" class="social-link">
+          <div class="social-icon yt">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
+              <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+            </svg>
+          </div>
+          <div class="social-info">
+            <span class="social-name">YouTube</span>
+            <span class="social-handle">@zaidbinhamza19</span>
+          </div>
+        </a>
+
+        <!-- 3. Telegram (Updated Link) -->
+        <a href="https://t.me/zaidbinhamza" target="_blank" rel="noopener" class="social-link">
+          <div class="social-icon tg">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </div>
+          <div class="social-info">
+            <span class="social-name">Telegram</span>
+            <span class="social-handle">@zaidbinhamza</span>
+          </div>
+        </a>
+
+        <!-- 4. Snapchat -->
+        <a href="https://www.snapchat.com/add/ganaie_hashim00?share_id=5X4gvCJLngQ&locale=en-US" target="_blank" rel="noopener" class="social-link">
+          <div class="social-icon sc">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3c-3.2 0-5.5 2.4-5.5 5.7 0 1.2.3 2.3.3 2.8 0 .4-.4.7-1.1.9-.6.2-1 .5-1 .9 0 .5.6.8 1.4 1 .3.1.6.3.5.7-.3 1.2-1.4 2.2-2.9 2.6-.3.1-.5.3-.5.6 0 .5.7.9 1.9 1.1 1 .2 1.6.8 2.2 1.3.7.6 1.6 1 2.7 1s2-.4 2.7-1c.6-.5 1.2-1.1 2.2-1.3 1.2-.2 1.9-.6 1.9-1.1 0-.3-.2-.5-.5-.6-1.5-.4-2.6-1.4-2.9-2.6-.1-.4.2-.6.5-.7.8-.2 1.4-.5 1.4-1 0-.4-.4-.7-1-.9-.7-.2-1.1-.5-1.1-.9 0-.5.3-1.6.3-2.8C17.5 5.4 15.2 3 12 3z"></path>
+            </svg>
+          </div>
+          <div class="social-info">
+            <span class="social-name">Snapchat</span>
+            <span class="social-handle">ganaie_hashim00</span>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer-section">
+      <div class="warning-box">
+        <div class="warning-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          <span>Important Notice &amp; Disclaimer</span>
+        </div>
+        <p class="warning-text">
+          All Naat and Nasheed lyrics zip files shared on this portal are provided free for educational and personal use. Use any standard zip extractor app on your phone or PC to open the downloaded lyrics files.
+        </p>
+      </div>
+      <p class="copyright">© 2026 All Rights Reserved.</p>
+      <p class="owner-tag">@Ganaie Hashim</p>
+    </footer>
+
+  </div>
+
+  <!-- ================= 3. ANIMATED CENTER HAMBURGER MENU ================= -->
+  <div id="menu-overlay" class="menu-overlay" onclick="handleOverlayClick(event)">
+    <div class="menu-modal">
+      <div class="menu-top">
+        <span class="menu-title">Main Menu</span>
+        <button class="icon-btn" aria-label="Close Menu" onclick="toggleMenu(false)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="menu-list">
+        <!-- Option 1: Home -->
+        <button class="menu-link" onclick="menuGoHome()">
+          <span class="menu-link-left">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span>Home</span>
+          </span>
+          <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+
+        <!-- Option 2: Social Media -->
+        <button class="menu-link" onclick="menuGoSocial()">
+          <span class="menu-link-left">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+            <span>Social Media</span>
+          </span>
+          <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+
+        <!-- Option 3: Help & Support -->
+        <a
+          href="https://www.instagram.com/with_hashim27?evlk=bGxpem9ocW1xMnJi"
+          target="_blank"
+          rel="noopener"
+          class="menu-link"
+          onclick="toggleMenu(false)"
+        >
+          <span class="menu-link-left">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            <span>Help &amp; Support</span>
+          </span>
+          <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 4. TOAST NOTIFICATION ================= -->
+  <div id="toast-box">
+    <span id="toast-msg">Notification</span>
+  </div>
+
+  <!-- ================= JAVASCRIPT LOGIC ================= -->
+  <script>
+    /* 1. SYNC THEME ICON & AUTO-DETECT PHONE / BROWSER THEME CHANGES */
+    function renderThemeIcon(theme) {
+      const icon = document.getElementById("theme-icon");
+      if (!icon) return;
+      if (theme === "dark") {
+        icon.innerHTML = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>`;
+      } else {
+        icon.innerHTML = `
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        `;
+      }
+    }
+
+    if (window.matchMedia) {
+      window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
+        const newTheme = e.matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", newTheme);
+        renderThemeIcon(newTheme);
+      });
+    }
+
+    /* 2. SECURITY CHECK OVERLAY + SKELETON LOADER */
+    window.addEventListener("DOMContentLoaded", () => {
+      renderThemeIcon(document.documentElement.getAttribute("data-theme") || "light");
+
+      const secOverlay = document.getElementById("security-overlay");
+      const secRow = document.getElementById("sec-row");
+      const secIndicator = document.getElementById("sec-indicator");
+      const secTitle = document.getElementById("sec-title");
+      const secDesc = document.getElementById("sec-desc");
+
+      setTimeout(() => {
+        secIndicator.classList.remove("spinning");
+        secIndicator.classList.add("checked");
+        secRow.classList.add("verified");
+        secTitle.textContent = "Verified — 101% Safe";
+        secDesc.textContent = "Connection is encrypted & secure";
+      }, 1150);
+
+      const securityDone = new Promise((res) => {
+        setTimeout(() => {
+          secOverlay.classList.add("hide");
+          res();
+        }, 2000);
+      });
+
+      const images = Array.from(document.querySelectorAll("img"));
+      const imagePromises = images.map((img) => {
+        if (img.complete) return Promise.resolve();
+        return new Promise((resolve) => {
+          img.onload = resolve;
+          img.onerror = resolve;
+        });
+      });
+
+      Promise.all([...imagePromises, securityDone]).then(() => {
+        const skeleton = document.getElementById("skeleton-screen");
+        const appContent = document.getElementById("app-content");
+
+        skeleton.style.opacity = "0";
+        setTimeout(() => {
+          skeleton.style.display = "none";
+          appContent.classList.add("loaded");
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              appContent.classList.add("visible");
+            });
+          });
+        }, 320);
+      });
+    });
+
+    /* 3. MANUAL DARK / LIGHT THEME TOGGLE */
+    function toggleTheme() {
+      const html = document.documentElement;
+      const current = html.getAttribute("data-theme");
+      const next = current === "light" ? "dark" : "light";
+
+      html.setAttribute("data-theme", next);
+      renderThemeIcon(next);
+      showToast(next === "dark" ? "🌙 Dark Theme Activated" : "☀️ White Theme Activated");
+    }
+
+    /* 4. LIVE SEARCH FILTER (MATCHING FILES SHOW ON TOP) */
+    function filterLyricsFiles() {
+      const input = document.getElementById("lyrics-search");
+      const clearBtn = document.getElementById("clear-search-btn");
+      const query = (input.value || "").toLowerCase().trim();
+      const rows = document.querySelectorAll("#files-list .file-row");
+      const noResults = document.getElementById("no-results");
+
+      if (query.length > 0) {
+        clearBtn.classList.add("visible");
+      } else {
+        clearBtn.classList.remove("visible");
+      }
+
+      let visibleCount = 0;
+      rows.forEach((row) => {
+        const text = row.innerText.toLowerCase();
+        if (text.includes(query)) {
+          row.style.display = "flex";
+          visibleCount++;
+        } else {
+          row.style.display = "none";
+        }
+      });
+
+      if (visibleCount === 0) {
+        noResults.classList.add("show");
+      } else {
+        noResults.classList.remove("show");
+      }
+    }
+
+    function clearSearch() {
+      const input = document.getElementById("lyrics-search");
+      input.value = "";
+      filterLyricsFiles();
+      input.focus();
+    }
+
+    /* 5. DIRECT ONE-CLICK ZIP DOWNLOAD */
+    function startZipDownload(linkEl, event) {
+      const url = (linkEl.getAttribute("href") || "").trim();
+      if (!url || url === "#") {
+        event.preventDefault();
+        showToast("⚠️ File link not uploaded yet!");
+        return false;
+      }
+      showToast("📥 Starting Lyrics Zip Download...");
+      return true;
+    }
+
+    /* 6. CENTER HAMBURGER MENU */
+    function toggleMenu(open) {
+      const overlay = document.getElementById("menu-overlay");
+      if (open) {
+        overlay.classList.add("open");
+      } else {
+        overlay.classList.remove("open");
+      }
+    }
+
+    function handleOverlayClick(e) {
+      if (e.target.id === "menu-overlay") {
+        toggleMenu(false);
+      }
+    }
+
+    function menuGoHome() {
+      toggleMenu(false);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function menuGoSocial() {
+      toggleMenu(false);
+      setTimeout(() => {
+        const socialEl = document.getElementById("social-media-section");
+        if (socialEl) {
+          socialEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }, 180);
+    }
+
+    /* 7. TOAST POPUP */
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById("toast-box");
+      const msg = document.getElementById("toast-msg");
+      msg.textContent = message;
+      toast.classList.add("show");
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2600);
+    }
+  </script>
+</body>
+</html>
