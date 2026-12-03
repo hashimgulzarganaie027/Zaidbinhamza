@@ -21,7 +21,7 @@
     /* ================= SERENE NON-GAMING LIGHT THEME ================= */
     :root[data-theme="light"] {
       --bg-main: #ffffff;
-      --bg-surface: rgba(255, 255, 255, 0.94);
+      --bg-surface: rgba(255, 255, 255, 0.95);
       --bg-subtle: #f3f7f6;
       --bg-hover: #e7f0ee;
       --border-color: #dce6e4;
@@ -44,7 +44,7 @@
     /* ================= SERENE NON-GAMING DARK THEME ================= */
     :root[data-theme="dark"] {
       --bg-main: #070b0a;
-      --bg-surface: rgba(11, 17, 16, 0.94);
+      --bg-surface: rgba(11, 17, 16, 0.95);
       --bg-subtle: #101917;
       --bg-hover: #172421;
       --border-color: rgba(255, 255, 255, 0.09);
@@ -248,7 +248,7 @@
       background: var(--skeleton-base);
       position: relative;
       overflow: hidden;
-      border-radius: 10px;
+      border-radius: 8px;
     }
     .sk-shimmer::after {
       content: "";
@@ -314,18 +314,22 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
     .sk-row-title {
-      width: 65%;
-      height: 18px;
+      width: 68%;
+      height: 17px;
+    }
+    .sk-row-tag {
+      width: 55px;
+      height: 16px;
     }
     .sk-row-sub {
-      width: 45%;
-      height: 14px;
+      width: 80px;
+      height: 13px;
     }
     .sk-row-btn {
-      width: 105px;
+      width: 38px;
       height: 38px;
       border-radius: 10px;
       flex-shrink: 0;
@@ -354,7 +358,7 @@
       transform: translateY(0);
     }
 
-    /* ================= HEADER (SIMPLE CIRCLE IMAGE & DISTINCT NAME) ================= */
+    /* ================= HEADER ================= */
     .header {
       width: 100%;
       display: flex;
@@ -430,9 +434,12 @@
     /* ================= LIVE SEARCH BAR SECTION ================= */
     .search-section {
       width: 100%;
-      padding: 14px 16px;
+      padding: 12px 16px;
       background: var(--bg-subtle);
       border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 66px;
+      z-index: 45;
     }
     .search-box {
       width: 100%;
@@ -486,7 +493,7 @@
       display: flex;
     }
 
-    /* ================= ZIP FILES LIST VIEW (ROWS) ================= */
+    /* ================= ZIP FILES LIST VIEW (VERTICAL STACK) ================= */
     .files-wrapper {
       width: 100%;
       display: flex;
@@ -498,7 +505,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 15px 16px;
+      padding: 14px 16px;
       border-bottom: 1px solid var(--border-color);
       background: var(--bg-main);
       transition: background-color 0.2s ease;
@@ -506,51 +513,61 @@
     .file-row:hover {
       background: var(--bg-subtle);
     }
+    /* STRICT HIDE CLASS FOR SEARCH FILTER */
+    .file-row.is-hidden {
+      display: none !important;
+    }
+
     .file-left {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 12px;
       min-width: 0;
       flex: 1;
     }
     .zip-icon-box {
-      width: 42px;
-      height: 42px;
-      border-radius: 11px;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
       background: var(--accent-soft);
       color: var(--accent);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      margin-top: 2px;
       border: 1px solid rgba(13, 148, 136, 0.2);
     }
     .zip-icon-box svg {
-      width: 21px;
-      height: 21px;
+      width: 20px;
+      height: 20px;
     }
+
+    /* EK KE NICHE EK (VERTICAL STACK FOR NAME, CATEGORY, MB, DATE) */
     .file-info {
       min-width: 0;
       flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
     }
     .file-name {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 700;
       color: var(--text-primary);
-      margin-bottom: 5px;
       line-height: 1.3;
       word-break: break-word;
     }
     .file-meta {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px 10px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
       font-size: 0.78rem;
       color: var(--text-secondary);
       font-weight: 500;
     }
-    /* NAAT OR NASHEED CATEGORY BADGE */
     .file-category {
       display: inline-flex;
       align-items: center;
@@ -559,41 +576,49 @@
       background: var(--tag-bg);
       color: var(--tag-text);
       font-weight: 700;
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       letter-spacing: 0.2px;
+      width: fit-content;
     }
     .meta-dot {
-      opacity: 0.5;
+      display: none !important;
+    }
+    .file-size,
+    .file-date {
+      display: block;
+      line-height: 1.3;
     }
 
-    /* COMPACT DOWNLOAD BUTTON RIGHT IN FRONT OF FILE */
+    /* SMALL COMPACT RIGHT-SIDE DOWNLOAD ARROW BUTTON */
     .dl-btn {
-      padding: 9px 14px;
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
       border: none;
       background: var(--accent-gradient);
       color: #ffffff;
-      font-size: 0.82rem;
-      font-weight: 700;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
       flex-shrink: 0;
       cursor: pointer;
       box-shadow: 0 4px 12px var(--accent-glow);
       transition: transform 0.18s ease, filter 0.18s ease;
     }
     .dl-btn:hover {
-      filter: brightness(1.06);
+      filter: brightness(1.08);
     }
     .dl-btn:active {
-      transform: scale(0.95);
+      transform: scale(0.92);
     }
     .dl-btn svg {
-      width: 15px;
-      height: 15px;
+      width: 18px;
+      height: 18px;
+    }
+    /* HIDE ANY TEXT SPAN INSIDE DOWNLOAD BUTTON */
+    .dl-btn span {
+      display: none !important;
     }
 
     /* NO SEARCH RESULT BOX */
@@ -697,7 +722,7 @@
       text-overflow: ellipsis;
     }
 
-    /* ================= FOOTER (EDGE-TO-EDGE) ================= */
+    /* ================= FOOTER ================= */
     .footer-section {
       width: 100%;
       padding: 18px 16px 28px;
@@ -890,7 +915,7 @@
     </div>
   </div>
 
-  <!-- ================= 1. SKELETON LOADER (EXACT LIST SHAPE) ================= -->
+  <!-- ================= 1. SKELETON LOADER ================= -->
   <div id="skeleton-screen">
     <div class="sk-header">
       <div class="sk-profile">
@@ -910,6 +935,7 @@
     <div class="sk-row">
       <div class="sk-row-left">
         <div class="sk-row-title sk-shimmer"></div>
+        <div class="sk-row-tag sk-shimmer"></div>
         <div class="sk-row-sub sk-shimmer"></div>
       </div>
       <div class="sk-row-btn sk-shimmer"></div>
@@ -917,6 +943,7 @@
     <div class="sk-row">
       <div class="sk-row-left">
         <div class="sk-row-title sk-shimmer"></div>
+        <div class="sk-row-tag sk-shimmer"></div>
         <div class="sk-row-sub sk-shimmer"></div>
       </div>
       <div class="sk-row-btn sk-shimmer"></div>
@@ -924,6 +951,7 @@
     <div class="sk-row">
       <div class="sk-row-left">
         <div class="sk-row-title sk-shimmer"></div>
+        <div class="sk-row-tag sk-shimmer"></div>
         <div class="sk-row-sub sk-shimmer"></div>
       </div>
       <div class="sk-row-btn sk-shimmer"></div>
@@ -931,6 +959,7 @@
     <div class="sk-row">
       <div class="sk-row-left">
         <div class="sk-row-title sk-shimmer"></div>
+        <div class="sk-row-tag sk-shimmer"></div>
         <div class="sk-row-sub sk-shimmer"></div>
       </div>
       <div class="sk-row-btn sk-shimmer"></div>
@@ -976,11 +1005,16 @@
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
         <input
-          type="text"
+          type="search"
           id="lyrics-search"
           class="search-input"
           placeholder="Search Naat or Nasheed lyrics zip..."
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
           oninput="filterLyricsFiles()"
+          onkeyup="filterLyricsFiles()"
         />
         <button type="button" id="clear-search-btn" class="clear-btn" onclick="clearSearch()" aria-label="Clear Search">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
@@ -1008,17 +1042,15 @@
             </svg>
           </div>
           <div class="file-info">
-            <!-- YAHAN FILE 1 KA NAAM LIKHEIN -->
+            <!-- 1. YAHAN FILE 1 KA NAAM LIKHEIN -->
             <h2 class="file-name">Faslon Ko .zip</h2>
             <div class="file-meta">
-              <!-- YAHAN Naat YA Nasheed LIKHEIN -->
+              <!-- 2. YAHAN Naat YA Nasheed LIKHEIN -->
               <span class="file-category">Naat</span>
-              <span class="meta-dot">•</span>
-              <!-- YAHAN FILE SIZE (MB/KB) LIKHEIN -->
-              <span>1.8 MB</span>
-              <span class="meta-dot">•</span>
-              <!-- YAHAN UPLOAD DATE LIKHEIN -->
-              <span>3 Dec 2026</span>
+              <!-- 3. YAHAN FILE SIZE (MB/KB) LIKHEIN -->
+              <span class="file-size">1.8 MB</span>
+              <!-- 4. YAHAN UPLOAD DATE LIKHEIN -->
+              <span class="file-date">3 Dec 2026</span>
             </div>
           </div>
         </div>
@@ -1026,6 +1058,7 @@
         <a
           href="https://huggingface.co/"
           class="dl-btn"
+          aria-label="Download File"
           onclick="return startZipDownload(this, event)"
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -1033,7 +1066,6 @@
             <polyline points="7 10 12 15 17 10"></polyline>
             <line x1="12" y1="15" x2="12" y2="3"></line>
           </svg>
-          <span>Download</span>
         </a>
       </div>
 
@@ -1049,17 +1081,15 @@
             </svg>
           </div>
           <div class="file-info">
-            <!-- YAHAN FILE 2 KA NAAM LIKHEIN -->
+            <!-- 1. YAHAN FILE 2 KA NAAM LIKHEIN -->
             <h2 class="file-name">Kun Anta Arabic &amp; Urdu Lyrics.zip</h2>
             <div class="file-meta">
-              <!-- YAHAN Naat YA Nasheed LIKHEIN -->
+              <!-- 2. YAHAN Naat YA Nasheed LIKHEIN -->
               <span class="file-category">Nasheed</span>
-              <span class="meta-dot">•</span>
-              <!-- YAHAN FILE SIZE (MB/KB) LIKHEIN -->
-              <span>2.4 MB</span>
-              <span class="meta-dot">•</span>
-              <!-- YAHAN UPLOAD DATE LIKHEIN -->
-              <span>3 Dec 2026</span>
+              <!-- 3. YAHAN FILE SIZE (MB/KB) LIKHEIN -->
+              <span class="file-size">2.4 MB</span>
+              <!-- 4. YAHAN UPLOAD DATE LIKHEIN -->
+              <span class="file-date">3 Dec 2026</span>
             </div>
           </div>
         </div>
@@ -1067,6 +1097,7 @@
         <a
           href="https://huggingface.co/"
           class="dl-btn"
+          aria-label="Download File"
           onclick="return startZipDownload(this, event)"
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -1074,7 +1105,6 @@
             <polyline points="7 10 12 15 17 10"></polyline>
             <line x1="12" y1="15" x2="12" y2="3"></line>
           </svg>
-          <span>Download</span>
         </a>
       </div>
 
@@ -1090,17 +1120,15 @@
             </svg>
           </div>
           <div class="file-info">
-            <!-- YAHAN FILE 3 KA NAAM LIKHEIN -->
+            <!-- 1. YAHAN FILE 3 KA NAAM LIKHEIN -->
             <h2 class="file-name">Mustafa Jaane Rehmat Pe Lakhon Salam.zip</h2>
             <div class="file-meta">
-              <!-- YAHAN Naat YA Nasheed LIKHEIN -->
+              <!-- 2. YAHAN Naat YA Nasheed LIKHEIN -->
               <span class="file-category">Naat</span>
-              <span class="meta-dot">•</span>
-              <!-- YAHAN FILE SIZE (MB/KB) LIKHEIN -->
-              <span>1.5 MB</span>
-              <span class="meta-dot">•</span>
-              <!-- YAHAN UPLOAD DATE LIKHEIN -->
-              <span>3 Dec 2026</span>
+              <!-- 3. YAHAN FILE SIZE (MB/KB) LIKHEIN -->
+              <span class="file-size">1.5 MB</span>
+              <!-- 4. YAHAN UPLOAD DATE LIKHEIN -->
+              <span class="file-date">3 Dec 2026</span>
             </div>
           </div>
         </div>
@@ -1108,6 +1136,7 @@
         <a
           href="https://huggingface.co/"
           class="dl-btn"
+          aria-label="Download File"
           onclick="return startZipDownload(this, event)"
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -1115,7 +1144,6 @@
             <polyline points="7 10 12 15 17 10"></polyline>
             <line x1="12" y1="15" x2="12" y2="3"></line>
           </svg>
-          <span>Download</span>
         </a>
       </div>
 
@@ -1131,17 +1159,15 @@
             </svg>
           </div>
           <div class="file-info">
-            <!-- YAHAN FILE 4 KA NAAM LIKHEIN -->
+            <!-- 1. YAHAN FILE 4 KA NAAM LIKHEIN -->
             <h2 class="file-name">Rahmatun Lil Alameen Full Lyrics Pack.zip</h2>
             <div class="file-meta">
-              <!-- YAHAN Naat YA Nasheed LIKHEIN -->
+              <!-- 2. YAHAN Naat YA Nasheed LIKHEIN -->
               <span class="file-category">Nasheed</span>
-              <span class="meta-dot">•</span>
-              <!-- YAHAN FILE SIZE (MB/KB) LIKHEIN -->
-              <span>3.1 MB</span>
-              <span class="meta-dot">•</span>
-              <!-- YAHAN UPLOAD DATE LIKHEIN -->
-              <span>3 Dec 2026</span>
+              <!-- 3. YAHAN FILE SIZE (MB/KB) LIKHEIN -->
+              <span class="file-size">3.1 MB</span>
+              <!-- 4. YAHAN UPLOAD DATE LIKHEIN -->
+              <span class="file-date">3 Dec 2026</span>
             </div>
           </div>
         </div>
@@ -1149,6 +1175,7 @@
         <a
           href="https://huggingface.co/"
           class="dl-btn"
+          aria-label="Download File"
           onclick="return startZipDownload(this, event)"
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -1156,7 +1183,6 @@
             <polyline points="7 10 12 15 17 10"></polyline>
             <line x1="12" y1="15" x2="12" y2="3"></line>
           </svg>
-          <span>Download</span>
         </a>
       </div>
 
@@ -1191,7 +1217,7 @@
           </div>
         </a>
 
-        <!-- 2. YouTube (Updated Link) -->
+        <!-- 2. YouTube -->
         <a href="https://www.youtube.com/@zaidbinhamza19" target="_blank" rel="noopener" class="social-link">
           <div class="social-icon yt">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1205,7 +1231,7 @@
           </div>
         </a>
 
-        <!-- 3. Telegram (Updated Link) -->
+        <!-- 3. Telegram -->
         <a href="https://t.me/zaidbinhamza" target="_blank" rel="noopener" class="social-link">
           <div class="social-icon tg">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1361,9 +1387,16 @@
       });
     }
 
-    /* 2. SECURITY CHECK OVERLAY + SKELETON LOADER */
+    /* 2. SECURITY CHECK OVERLAY + SKELETON LOADER + SEARCH INIT */
     window.addEventListener("DOMContentLoaded", () => {
       renderThemeIcon(document.documentElement.getAttribute("data-theme") || "light");
+
+      const searchInput = document.getElementById("lyrics-search");
+      if (searchInput) {
+        ["input", "keyup", "change", "search"].forEach((evt) => {
+          searchInput.addEventListener(evt, filterLyricsFiles);
+        });
+      }
 
       const secOverlay = document.getElementById("security-overlay");
       const secRow = document.getElementById("sec-row");
@@ -1423,43 +1456,79 @@
       showToast(next === "dark" ? "🌙 Dark Theme Activated" : "☀️ White Theme Activated");
     }
 
-    /* 4. LIVE SEARCH FILTER (MATCHING FILES SHOW ON TOP) */
+    /* 4. BULLETPROOF LIVE SEARCH FILTER (MATCHES & MOVES TOP RESULTS UP) */
+    function normalizeText(str) {
+      return (str || "")
+        .toLowerCase()
+        .replace(/\.zip/g, "")
+        .replace(/[^a-z0-9\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
     function filterLyricsFiles() {
       const input = document.getElementById("lyrics-search");
       const clearBtn = document.getElementById("clear-search-btn");
-      const query = (input.value || "").toLowerCase().trim();
-      const rows = document.querySelectorAll("#files-list .file-row");
+      const rawQuery = (input ? input.value : "").trim();
+      const query = normalizeText(rawQuery);
+      const words = query ? query.split(" ") : [];
+      const rows = Array.from(document.querySelectorAll(".file-row"));
       const noResults = document.getElementById("no-results");
 
-      if (query.length > 0) {
-        clearBtn.classList.add("visible");
-      } else {
-        clearBtn.classList.remove("visible");
+      if (clearBtn) {
+        if (rawQuery.length > 0) {
+          clearBtn.classList.add("visible");
+        } else {
+          clearBtn.classList.remove("visible");
+        }
       }
 
       let visibleCount = 0;
-      rows.forEach((row) => {
-        const text = row.innerText.toLowerCase();
-        if (text.includes(query)) {
-          row.style.display = "flex";
+
+      rows.forEach((row, index) => {
+        if (words.length === 0) {
+          row.classList.remove("is-hidden");
+          row.style.order = index;
+          visibleCount++;
+          return;
+        }
+
+        const nameEl = row.querySelector(".file-name");
+        const catEl = row.querySelector(".file-category");
+        const rawRowText = (nameEl ? nameEl.textContent : "") + " " + (catEl ? catEl.textContent : "") + " " + row.textContent;
+        const normRow = normalizeText(rawRowText);
+        const normName = normalizeText(nameEl ? nameEl.textContent : "");
+
+        // Check if all typed words match inside the file row
+        const isMatch = words.every((w) => normRow.includes(w));
+
+        if (isMatch) {
+          row.classList.remove("is-hidden");
+          // Put exact/startsWith name matches at the very top (order -2), other matches next (order -1)
+          row.style.order = normName.startsWith(words[0]) ? -2 : -1;
           visibleCount++;
         } else {
-          row.style.display = "none";
+          row.classList.add("is-hidden");
+          row.style.order = index;
         }
       });
 
-      if (visibleCount === 0) {
-        noResults.classList.add("show");
-      } else {
-        noResults.classList.remove("show");
+      if (noResults) {
+        if (visibleCount === 0) {
+          noResults.classList.add("show");
+        } else {
+          noResults.classList.remove("show");
+        }
       }
     }
 
     function clearSearch() {
       const input = document.getElementById("lyrics-search");
-      input.value = "";
-      filterLyricsFiles();
-      input.focus();
+      if (input) {
+        input.value = "";
+        filterLyricsFiles();
+        input.focus();
+      }
     }
 
     /* 5. DIRECT ONE-CLICK ZIP DOWNLOAD */
