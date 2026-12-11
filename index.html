@@ -453,6 +453,87 @@
       display: flex;
     }
 
+    /* ================= APP DOWNLOAD SECTION (SEARCH KE THEEK NEECHE) ================= */
+    .app-section {
+      width: 100%;
+      padding: 16px;
+      background: var(--bg-row);
+      border-bottom: 1px solid var(--border-color);
+    }
+    .app-card {
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+    .app-logo {
+      width: 84px;
+      height: 84px;
+      border-radius: 20px;
+      object-fit: cover;
+      border: 2px solid var(--border-color);
+      background: var(--bg-row);
+      box-shadow: 0 6px 18px var(--accent-glow);
+      display: block;
+    }
+    .app-name {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.3;
+      margin-top: 2px;
+      word-break: break-word;
+    }
+    .app-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+    .app-meta strong {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+    .app-dl-btn {
+      margin-top: 6px;
+      width: 100%;
+      max-width: 240px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: var(--accent-gradient);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.93rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px var(--accent-glow);
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+    .app-dl-btn:hover {
+      filter: brightness(1.08);
+    }
+    .app-dl-btn:active {
+      transform: scale(0.96);
+    }
+    .app-dl-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
     /* ================= ZIP FILES LIST VIEW & TILTED NEW BADGE ================= */
     .files-wrapper {
       width: 100%;
@@ -974,6 +1055,37 @@
         </button>
       </div>
     </div>
+
+    <!-- ================================================================= -->
+    <!--                     APP DOWNLOAD CARD SECTION                     -->
+    <!-- ================================================================= -->
+    <section class="app-section" aria-label="App Download">
+      <div class="app-card">
+        <img
+          src="https://huggingface.co/datasets/ganaiehashim27/hashim/resolve/main/TG%20LOGO%20-%20Zaid%20Bin%20Hamza.png"
+          alt="Zaid Bin Hamza App Logo"
+          class="app-logo"
+        />
+        <h2 class="app-name">Zaid Bin Hamza.apk</h2>
+        <div class="app-meta">
+          <span>Version: <strong>1.0</strong></span>
+          <span>Latest Version: <strong>1 Dec 2026</strong></span>
+          <span>Download Size: <strong>7.51 MB</strong></span>
+        </div>
+        <a
+          href="https://huggingface.co/datasets/ganaiehashim27/hashim/resolve/main/Zaid-Bin-Hamza.apk?download=true"
+          class="app-dl-btn"
+          onclick="return startApkDownload(this, event)"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Download App</span>
+        </a>
+      </div>
+    </section>
 
     <!-- ================================================================= -->
     <!--                     ZIP FILES LIST SECTION                        -->
@@ -1728,7 +1840,7 @@
         </a>
       </div>
 
-            <!-- 👇 NEW FILE BLOCK 👇 -->
+      <!-- 👇 NEW FILE BLOCK 👇 -->
       <div class="file-row" data-new="true">
         <div class="file-left">
           <div class="zip-icon-box">
@@ -2160,7 +2272,7 @@
       }
     }
 
-    /* 6. DIRECT ONE-CLICK ZIP DOWNLOAD */
+    /* 6. DIRECT ONE-CLICK ZIP & APK DOWNLOAD */
     function startZipDownload(linkEl, event) {
       const url = (linkEl.getAttribute("href") || "").trim();
       if (!url || url === "#") {
@@ -2169,6 +2281,17 @@
         return false;
       }
       showToast("📥 Starting Lyrics Zip Download...");
+      return true;
+    }
+
+    function startApkDownload(linkEl, event) {
+      const url = (linkEl.getAttribute("href") || "").trim();
+      if (!url || url === "#") {
+        event.preventDefault();
+        showToast("⚠️ App link not uploaded yet!");
+        return false;
+      }
+      showToast("📥 Starting App Download...");
       return true;
     }
 
